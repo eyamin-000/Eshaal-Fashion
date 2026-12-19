@@ -1,0 +1,69 @@
+.collection-pin {
+  --gap: clamp(16px, 2vw, 44px);
+  display: flex; flex-direction: column; justify-content: center;
+  padding-block: clamp(78px, 9vw, 180px);
+}
+.collection-heading { display: flex; align-items: end; justify-content: space-between; margin: 0 var(--pad) clamp(26px,4.6svh,72px); }
+.collection-heading .eyebrow { margin-bottom: 12px; }
+.collection-heading h2 { font-size: clamp(40px, 5.6vw, 10svh); }
+.collection-heading h2 em { display: block; }
+.rail {
+  display: flex; gap: var(--gap); overflow-x: auto; padding: 8px var(--pad) 18px;
+  scroll-padding-inline: var(--pad); scroll-snap-type: x mandatory; scrollbar-width: none; position: relative;
+}
+.rail[data-pinned] { overflow-x: hidden; scroll-snap-type: none; }
+.rail::-webkit-scrollbar { display: none; }
+.card { flex: 0 0 86%; text-align: left; scroll-snap-align: start; min-width: 0; }
+.photo {
+  display: block; position: relative; overflow: hidden; background: var(--surface);
+  width: 100%; aspect-ratio: .78; transition: transform .45s, box-shadow .4s;
+}
+.photo img, .quick-photo img, .story-images img { object-fit: cover; object-position: center top; transition: transform 1s cubic-bezier(.2,.7,.3,1), filter .3s; }
+.dark .photo img, .dark .story-images img { filter: brightness(.91) saturate(.88); }
+.view {
+  position: absolute; right: 16px; bottom: 16px; width: 44px; height: 44px;
+  border-radius: 50%; display: grid; place-items: center; background: var(--bg); color: var(--text);
+}
+.card-title { display: flex; justify-content: space-between; align-items: baseline; gap: 6px; margin-top: 16px; }
+.card-title span:first-child { font: 600 clamp(24px,2vw,42px)/1.1 var(--display); letter-spacing: -.035em; }
+.card-title span:last-child { color: var(--muted); font-size: clamp(14px,1vw,19px); font-weight: 550; }
+dialog {
+  position: fixed; margin: auto; padding: 0; background: var(--bg); color: var(--text);
+  width: min(92vw,940px); max-width: 100%; max-height: 92svh; overscroll-behavior: contain;
+}
+dialog[open] { animation: rise .35s both; }
+dialog::backdrop { background: var(--veil); backdrop-filter: blur(8px); animation: fade .3s both; }
+.dialog-body { position: relative; }
+.dialog-body .close { position: absolute; right: 16px; top: 16px; background: var(--bg); z-index: 1; }
+.quick-photo { height: 35svh; min-height: 170px; background: var(--surface); }
+.details { padding: clamp(22px,4vw,56px); }
+.details h3 { font-size: clamp(42px,5vw,62px); margin: 10px 0; }
+.details button {
+  display: grid; place-items: center; padding: 0 10px; min-height: 44px; min-width: 44px;
+  color: var(--text); border: 1px solid var(--border); font-size: 14px;
+}
+.details button[aria-pressed=true] { background: var(--text); color: var(--bg); }
+.details .action { width: 100%; gap: 10px; padding-inline: 10px; }
+@media (min-width: 640px) {
+  .card { flex-basis: 47%; }
+  .collection-heading h2 em { display: inline; }
+}
+@media (min-width: 768px) {
+  .quick .dialog-body { display: grid; grid-template-columns: 46% 54%; }
+  .details { padding-top: 76px; }
+  .quick-photo { height: 100%; min-height: 460px; }
+}
+@media (min-width: 1024px) {
+  .card { flex-basis: calc((100% - 2 * var(--gap)) / 3); }
+  .photo { max-height: 52svh; }
+  .rail { margin-inline: var(--pad); padding-inline: 0; scroll-padding: 0; }
+  .card:focus-visible { outline-offset: -3px; }
+  .card:focus-visible .photo { outline: 3px solid var(--fine); outline-offset: -3px; }
+}
+@media (min-width: 1024px) and (min-height: 620px) and (pointer: fine) {
+  .collection-pin { height: 100svh; padding: 0; }
+}
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .card:hover .photo { transform: perspective(1000px) rotateX(var(--rx)) rotateY(var(--ry)); box-shadow: 0 9px 22px var(--shadow); }
+  .card:hover img { transform: scale(1.07); }
+}

@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+ <rect width="64" height="64" rx="12" fill="#0B0B0C"/>
+ <title>Eshaal</title>
+ <path fill="#C9A86A" d="M13 10h33l1 11h-2q-2-8-11-8h-8v17h6q6 0 6-7h2v17h-2q0-7-6-7h-6v15q0 3 4 3h6q10 0 13-11h2l-2 14H13v-2q6 0 6-5V17q0-5-6-5Z"/>
+</svg>
