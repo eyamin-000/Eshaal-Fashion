@@ -1,5 +1,11 @@
 # Eshaal campaign
 
+## Hero courtyard
+
+The built-in imagegen tool produced the background at `public/images/courtyard.webp`.
+
+Use case: photorealistic-natural. Square luxury Bengali couture fashion campaign BACKGROUND PLATE ONLY, EMPTY SET. A close editorial crop of the interior of an elegant old Bengal haveli in late afternoon. Behind the unseen portrait model: a row of large scalloped Mughal arches, softly carved columns, warm ivory sand-coloured aged lime plaster with curved shadows, glowing warm soft ivory sun from the upper left. Far right has a carved perforated jali window, with beautiful fine abstract patterns from it falling diagonally across plaster. Very soft out of focus as if photographed behind the model using a medium format 105mm lens wide open, dreamy and hazy. Minimalistic clean shapes and dramatic diagonal sunbeam. Color graded warm alabaster cream with soft amber shadow areas and rich warm shadow in the upper right; bright luminous ivory glow on left. Editorial fashion magazine photograph, art directed, tactile and expensive. Background behind a standing model at chest and head height. NO floor, no ceiling, no props, no text, no furniture, no trees, no plants. Absolutely no people, no clothing or objects. No frame or borders.
+
 ## Studio samples
 
 The built-in imagegen tool produced three contact sheets, split into public/samples/{garment}-{1,2,3}.webp in catalogue order.

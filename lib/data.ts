@@ -63,9 +63,9 @@ export function price(amount: number) {
 }
 
 export const slides = [
-  { image: "saree", title: "Woven in", emphasis: "Heritage.", alt: "A gold brocade saree flowing from a model’s shoulder" },
-  { image: "panjabi", title: "Tailored in", emphasis: "Tradition.", alt: "A black panjabi with a gold embroidered collar" },
-  { image: "kurti", title: "Draped in", emphasis: "Grace.", alt: "A ruby kurti and dupatta with gold threadwork" },
+  { image: "saree", product: "mehr", title: "Woven in", emphasis: "Heritage.", alt: "A gold brocade saree flowing from a model’s shoulder" },
+  { image: "panjabi", product: "zayan", title: "Tailored in", emphasis: "Tradition.", alt: "A black panjabi with a gold embroidered collar" },
+  { image: "kurti", product: "gul", title: "Draped in", emphasis: "Grace.", alt: "A ruby kurti and dupatta with gold threadwork" },
 ];
 
 export const keywords = ["Panjabi", "Saree", "Kurti", "Handwoven", "Made in Bangladesh"];
@@ -78,7 +78,7 @@ export const statistics = [
 ];
 
 export const reviews = [
-  { name: "Nusrat Jahan", city: "Dhaka", product: "Mehr Saree", quote: "I wore Mehr to my sister’s wedding. The gold caught the light every time I moved, and the silk felt weightless all evening." },
-  { name: "Farhan Ahmed", city: "Sylhet", product: "Zayan Panjabi", quote: "The little gold stitches on the collar sold me. The team helped me choose a size over WhatsApp and the shoulders fit perfectly." },
-  { name: "Anika Rahman", city: "Chattogram", product: "Rumi Kurti", quote: "I bought it for Eid, but it’s become my favourite piece to wear to work. Even after so many washes the embroidery looks beautiful." },
+  { name: "Anisah Khatun", city: "Dhaka", product: "Mehr Saree", quote: "I wore Mehr to my sister’s wedding. The gold caught the light every time I moved, and the silk felt weightless all evening." },
+  { name: "Eyamin Khan", city: "Sylhet", product: "Zayan Panjabi", quote: "The little gold stitches on the collar sold me. The team helped me choose a size over WhatsApp and the shoulders fit perfectly." },
+  { name: "Oporna Khan", city: "Chattogram", product: "Rumi Kurti", quote: "I bought it for Eid, but it’s become my favourite piece to wear to work. Even after so many washes the embroidery looks beautiful." },
 ];

@@ -51,7 +51,8 @@ async function parse(req: Request, type: string) {
 
 export async function POST(req: Request) {
   const origin = req.headers.get("origin");
-  if ((origin && new URL(req.url).origin !== origin) || req.headers.get("sec-fetch-site") === "cross-site") {
+  if ((origin && (!URL.canParse(origin) || new URL(origin).host !== req.headers.get("host"))) ||
+      req.headers.get("sec-fetch-site") === "cross-site") {
     return reply({ error: "Please use the studio on this site." }, 403);
   }
   const retry = rateLimit(req);

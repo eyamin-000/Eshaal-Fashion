@@ -20,6 +20,19 @@
 }
 .photo img, .quick-photo img, .story-images img { object-fit: cover; object-position: center top; transition: transform 1s cubic-bezier(.2,.7,.3,1), filter .3s; }
 .dark .photo img, .dark .story-images img { filter: brightness(.91) saturate(.88); }
+.photo { container-type: size; user-select: none; -webkit-touch-callout: none; }
+.lens {
+  display:none; position:absolute; inset:0; pointer-events:none;
+  background-repeat:no-repeat; background-size:cover; background-position:center top;
+  transform:scale(2.15); transform-origin:var(--lx) var(--ly);
+  clip-path:circle(32px at var(--lx) var(--ly));
+}
+.photo[data-zoom] .lens { display:block; }
+.photo[data-zoom]::after {
+  content:""; position:absolute; left:var(--lx); top:var(--ly); translate:-50% -50%;
+  pointer-events:none; width:140px; height:140px; border:2px solid var(--accent);
+  border-radius:50%; box-shadow:0 6px 22px var(--shadow);
+}
 .view {
   position: absolute; right: 16px; bottom: 16px; width: 44px; height: 44px;
   border-radius: 50%; display: grid; place-items: center; background: var(--bg); color: var(--text);
@@ -35,7 +48,7 @@ dialog[open] { animation: rise .35s both; }
 dialog::backdrop { background: var(--veil); backdrop-filter: blur(8px); animation: fade .3s both; }
 .dialog-body { position: relative; }
 .dialog-body .close { position: absolute; right: 16px; top: 16px; background: var(--bg); z-index: 1; }
-.quick-photo { height: 35svh; min-height: 170px; background: var(--surface); }
+.quick-photo { height: 28svh; min-height: 170px; background: var(--surface); }
 .details { padding: clamp(22px,4vw,56px); }
 .details h3 { font-size: clamp(42px,5vw,62px); margin: 10px 0; }
 .details button {

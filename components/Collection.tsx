@@ -7,7 +7,7 @@ import { brandName, price, products, whatsapp, type Product } from "@/lib/data";
 import { WhatsApp } from "./Brand";
 import { Arrows, Dialog } from "./Controls";
 
-function ProductDialog({ item, close }: { item: Product; close: () => void }) {
+export function ProductDialog({ item, close }: { item: Product; close: () => void }) {
   const [size, setSize] = useState(item.sizes.length === 1 ? item.sizes[0] : "M");
   const text = `Hello ${brandName}! I would like to order the ${item.name}, size: ${size} (${price(item.price)}). Is it available?`;
   return (
@@ -30,8 +30,46 @@ function ProductDialog({ item, close }: { item: Product; close: () => void }) {
         <a href={whatsapp(text)} target="_blank" rel="noopener noreferrer" className="action mt-7">
           <WhatsApp />Order on WhatsApp
         </a>
+        <a className="studio-link justify-center w-full mt-2" href={"/studio?garment=" + item.image}>Try in the studio</a>
       </div>
     </Dialog>
+  );
+}
+
+function ProductPhoto({ product }: { product: Product }) {
+  const hold = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
+  const magnifying = useRef(false);
+  function locate(element: HTMLSpanElement, x: number, y: number) {
+    const bounds = element.getBoundingClientRect();
+    element.style.setProperty("--lx", (x-bounds.left)/bounds.width*100 + "%");
+    element.style.setProperty("--ly", (y-bounds.top)/bounds.height*100 + "%");
+  }
+  function stop(element: HTMLSpanElement) {
+    clearTimeout(hold.current);
+    delete element.dataset.zoom;
+  }
+  return (
+    <span className="photo" onPointerDown={e => {
+      const el = e.currentTarget;
+      magnifying.current = false;
+      if (e.pointerType === "mouse") return;
+      locate(el,e.clientX,e.clientY);
+      hold.current = setTimeout(() => {
+        magnifying.current = true;
+        el.dataset.zoom = "true";
+      },350);
+    }} onPointerMove={e => {
+      locate(e.currentTarget,e.clientX,e.clientY);
+      if (e.pointerType === "mouse") e.currentTarget.dataset.zoom = "true";
+    }} onContextMenu={e => e.preventDefault()}
+      onPointerLeave={e => stop(e.currentTarget)} onPointerCancel={e => stop(e.currentTarget)}
+      onPointerUp={e => stop(e.currentTarget)}
+      onClick={e => { if (magnifying.current) { e.stopPropagation(); magnifying.current = false; } }}>
+      <Image src={`/images/${product.image}.webp`} fill alt={product.alt} quality={85} draggable={false}
+        sizes="(max-width: 767px) 78vw, (max-width: 1023px) 42vw, 30vw" />
+      <span className="lens" aria-hidden="true" style={{ backgroundImage: `url(/images/${product.image}.webp)` }} />
+      <span className="view"><Plus size={19} /><span className="sr-only">Quick view</span></span>
+    </span>
   );
 }
 
@@ -85,11 +123,7 @@ export default function Collection() {
                 }
               }}
               onClick={() => setItem(product)}>
-              <span className="photo">
-                <Image src={`/images/${product.image}.webp`} fill alt={product.alt} quality={85}
-                  sizes="(max-width: 767px) 78vw, (max-width: 1023px) 42vw, 30vw" />
-                <span className="view"><Plus size={19} /><span className="sr-only">Quick view</span></span>
-              </span>
+              <ProductPhoto product={product} />
               <span className="card-title"><span>{product.name}</span><span>{price(product.price)}</span></span>
               <span className="sr-only">Product {i + 1} of {products.length}</span>
             </button>

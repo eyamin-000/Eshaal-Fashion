@@ -1,0 +1,137 @@
+:root {
+  --stage-light: #fffbef;
+  --stage-deep: #dfcba9;
+  --dye-Champagne: #bd8751;
+  --dye-Onyx: #262129;
+  --dye-Ruby: #961730;
+  --dye-Teal: #00595b;
+  --dye-Ivory: #f1e2ca;
+  --dye-Rose: #cf8082;
+  --thread: #ffe3a4;
+  --jewel: #e9b453;
+  --neutral: #fff;
+  --skin-light: #ffdbb7;
+  --skin-deep: #50230e;
+  --hair: #23171b;
+  --lip: #9c3240;
+  --bag: #672038;
+  --trousers: #e8d6bb;
+  --error: #9d2727;
+}
+.dark {
+  --stage-light: #70543d;
+  --stage-deep: #1a1410;
+  --error: #ffa1a1;
+}
+.studio-header, .studio-title, .piece, .turn, .options-row, .photo-actions, .alternative, .file-button, .delete, .results, .results a {
+  display:flex; align-items:center;
+}
+.studio-header { height:clamp(72px,9svh,108px); padding:0 var(--pad); justify-content:space-between; border-bottom:1px solid var(--border); }
+.studio { width:min(1420px,100% - 2 * var(--pad)); margin:auto; padding:clamp(24px,4svh,60px) 0 80px; }
+.studio-title { justify-content:space-between; flex-wrap:wrap; gap:20px; margin-bottom:clamp(24px,4svh,56px); }
+.studio h1 { font:500 clamp(48px,5.3vw,90px)/1 var(--display); letter-spacing:-.048em; }
+.studio button,.studio select,.studio input,.studio a { min-height:44px; }
+.mode-switch { display:flex; padding:4px; border:1px solid var(--border); background:var(--surface); border-radius:40px; }
+.mode-switch button, .mix button { display:flex; align-items:center; justify-content:center; gap:8px; border-radius:40px; padding:0 20px; font-size:14px; font-weight:600; }
+.mode-switch [aria-pressed=true], .mix [aria-pressed=true], .results [aria-pressed=true] { color:var(--bg); background:var(--text); }
+.fitting { display:grid; gap:30px; align-items:start; }
+.stage {
+  position:relative; isolation:isolate; overflow:hidden; height:clamp(380px,60svh,600px);
+  background:radial-gradient(ellipse at 52% 45%,var(--stage-light),var(--stage-deep));
+  border-radius:48% 48% 6px 6px / 16% 16% 6px 6px;
+}
+.arch { position:absolute; inset:4% 5% 0; border:1px solid color-mix(in srgb,var(--accent) 50%,transparent);
+  border-bottom:none; border-radius:100% 100% 0 0 / 42% 42% 0 0; }
+.plinth { position:absolute; bottom:10%; left:50%; translate:-50% 50%; width:47%; height:5%; border-radius:50%; background:radial-gradient(ellipse,var(--shadow),transparent 70%); }
+.stage-label { position:absolute; left:7%; top:18%; font-size:10px; color:var(--text); letter-spacing:.16em; }
+.mannequin { position:absolute; inset:1% 0 7%; cursor:grab; touch-action:pan-y; }
+.mannequin:focus-visible { outline-offset:-6px; }
+.mannequin:active { cursor:grabbing; }
+.stage.unavailable { display:grid; place-items:center; padding:32px; text-align:center; }
+.stage.unavailable button { text-decoration:underline; }
+.stage.dropping { box-shadow:inset 0 0 0 3px var(--accent); }
+.turn, .results { position:absolute; bottom:0; left:50%; transform:translateX(-50%); white-space:nowrap; gap:4px;
+  font-size:12px; font-weight:650; }
+.turn button, .results button, .results a { display:grid; place-items:center; min-width:44px; border-radius:50%; }
+.turn button:hover,.alternative:hover { color:var(--fine); }
+.preparing,.photo-empty { position:absolute; left:50%; top:50%; translate:-50% -50%; text-align:center; width:80%; }
+.preparing { font-size:14px; }
+.options { display:flex; flex-direction:column; gap:20px; min-width:0; }
+.options legend, .pattern { font-size:14px; font-weight:700; }
+.options fieldset { min-width:0; }
+.garments, .mix>div { display:grid; gap:clamp(5px,.7vw,14px); margin-top:12px; }
+.garments { grid-template-columns:repeat(6,minmax(0,1fr)); }
+.garments button { position:relative; aspect-ratio:.82; border-radius:4px; min-width:0; }
+.garments button, .mix button { cursor:grab; }
+.garments img { border-radius:inherit; object-fit:cover; pointer-events:none; }
+.garments button[aria-pressed=true],.swatches [aria-pressed=true] span { outline:2px solid var(--fine); outline-offset:3px; }
+.garments button:hover { opacity:.8; }
+.piece { justify-content:space-between; margin-top:12px; font-size:15px; font-weight:600; }
+.piece span:first-child { font:600 clamp(26px,2.2vw,38px)/1.15 var(--display); }
+.options-row, .measures, .mix { border-top:1px solid var(--border); padding-top:17px; }
+.options-row { gap:12px; justify-content:space-between; flex-wrap:wrap; }
+.swatches { display:flex; gap:1px; margin:6px 0 0 -5px; }
+.swatches button { display:grid; place-items:center; width:44px; }
+.swatches span { width:30px; height:30px; border:1px solid var(--border); border-radius:50%; }
+.pattern { display:grid; gap:6px; }
+.pattern select { background:var(--bg); border:1px solid var(--border); padding:0 12px; border-radius:6px; font-weight:500; min-width:140px; }
+.mix legend,.measures legend { float:left; width:100%; margin-bottom:5px; }
+.mix .hint { clear:both; }
+.mix>div { grid-template-columns:repeat(3,minmax(0,1fr)); }
+.hint, .privacy p { font-size:13px; color:var(--muted); line-height:1.6; }
+.mix button { padding:0 4px; border:1px solid var(--border); font-size:13px; }
+.measures label { clear:both; display:grid; align-items:center; grid-template-columns:78px 1fr 56px; gap:12px; font-size:13px; }
+.measures input { width:100%; accent-color:var(--fine); min-width:0; cursor:pointer; }
+.measures output { text-align:right; color:var(--muted); font-variant-numeric:tabular-nums; }
+.measures .skin { appearance:none; background:linear-gradient(90deg,var(--skin-light),var(--skin-deep)) no-repeat center / 100% 8px; }
+.skin::-webkit-slider-thumb { appearance:none; background:var(--text); border:2px solid var(--bg); box-shadow:0 0 0 1px var(--text); width:16px; height:16px; border-radius:50%; }
+.studio .action { min-height:50px; gap:12px; }
+.studio button:disabled { opacity:.52; cursor:default; }
+.photo-stage { border-radius:6px; }
+.photo-empty { max-width:300px; }
+.photo-empty svg { margin:auto; }
+.photo-empty h2 { font-size:44px; margin:16px 0; }
+.photo-empty p { font-size:15px; line-height:1.6; }
+.preview { object-fit:contain; padding:12px 12px 76px; }
+.working { position:absolute; inset:0; display:grid; align-content:center; justify-items:center; gap:20px; background:color-mix(in srgb,var(--bg) 85%,transparent); }
+.working span { width:44px; height:44px; border:2px solid var(--border); border-top-color:var(--accent); border-radius:50%; animation:fitting 1s linear infinite; }
+@keyframes fitting { to { rotate:360deg; } }
+.results { bottom:14px; padding:4px 6px 4px 14px; background:var(--bg); border-radius:30px; }
+.results span { margin-right:5px; }
+.file-button,.delete,.alternative { gap:9px; justify-content:center; font-weight:650; font-size:14px; min-height:48px; }
+.file-button { flex:1; position:relative; border-radius:6px; border:1px dashed var(--fine); }
+.file-button:focus-within { outline:2px solid var(--fine); outline-offset:4px; }
+.file-button input { position:absolute; inset:0; width:100%; opacity:0; cursor:pointer; }
+.photo-actions { gap:20px; margin-bottom:-10px; }
+.privacy { background:var(--surface); padding:22px; font-size:14px; line-height:1.55; }
+.privacy p { margin:8px 0; }
+.privacy label { display:flex; gap:12px; align-items:center; cursor:pointer; }
+.privacy input { width:20px; flex-shrink:0; accent-color:var(--fine); }
+.form-error { color:var(--error); }
+@media (min-width: 900px) {
+  .fitting { grid-template-columns:minmax(0,1.05fr) minmax(0,1fr); gap:clamp(40px,6vw,100px); }
+  .stage { height:clamp(580px,74svh,900px); position:sticky; top:24px; }
+  .turn { bottom:1%; }
+}
+@media (max-width:899px) and (min-height:600px) {
+  .stage:not(.photo-stage) { position:sticky; top:0; height:clamp(280px,44svh,480px); z-index:2;
+    border-radius:6px; box-shadow:0 8px 0 var(--bg),0 12px 25px var(--shadow); }
+  .mannequin { bottom:12%; }
+  .plinth { bottom:16%; }
+  .options :is(button,input,select) { scroll-margin-top:calc(44svh + 16px); }
+  .garments button { max-height:110px; width:100%; }
+}
+@media (max-width: 560px) {
+  .studio-header .wordmark { width:104px; }
+  .studio-header .studio-link { font-size:12px; }
+  .studio-title { justify-content:center; }
+  .mode-switch { width:100%; }
+  .mode-switch button { flex:1; padding:0 6px; }
+  .mix button { font-size:12px; gap:4px; }
+  .stage-label { top:22%; left:8%; font-size:9px; }
+  .pattern { width:100%; }
+  .swatches { gap:5px; }
+  .results { gap:0; font-size:11px; }
+  .measures label { gap:6px; }
+  .studio .options { gap:16px; }
+}
